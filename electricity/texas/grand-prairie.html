@@ -1137,6 +1137,7 @@
     const bill = parseFloat(document.getElementById('lf-bill').value) || null;
     const ref  = 'PDR-' + Math.floor(100000 + Math.random() * 900000);
 
+    const leadQs = new URLSearchParams(window.location.search);
     const payload = {
       name, email,
       phone: phone || null,
@@ -1153,6 +1154,14 @@
       service_state: document.getElementById('lf-state').value.trim() || null,
       service_zip: document.getElementById('lf-zip').value.trim() || null,
       bill_url: billUrl || null,
+      landing_page: window.location.pathname,
+      referrer: document.referrer || null,
+      utm_source: leadQs.get('utm_source'),
+      utm_medium: leadQs.get('utm_medium'),
+      utm_campaign: leadQs.get('utm_campaign'),
+      utm_term: leadQs.get('utm_term'),
+      utm_content: leadQs.get('utm_content'),
+      gclid: leadQs.get('gclid'),
       source: 'power-done-right',
       status: 'new',
     };
